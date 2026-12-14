@@ -18,7 +18,8 @@ class MenuPage {
     await this.page.goto(uiPages.bookStore);
     await this.bookStoreAPI.click();
     await expect(this.page).toHaveURL(/.*swagger/);
-    await expect(this.swaggerEndpoint).toBeVisible(); // the URL changes before the content
+    // changed from the video: the Swagger page can take more than the default 5 seconds to load
+    await expect(this.swaggerEndpoint).toBeVisible({ timeout: 15_000 }); // the URL changes before the content
   }
 }
 
