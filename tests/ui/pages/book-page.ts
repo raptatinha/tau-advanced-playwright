@@ -16,10 +16,10 @@ class BookPage {
     this.page = page;
     this.addToYourCollectionButton = page.getByText('Add To Your Collection', { exact: true });
     this.backToBookStoreButton = page.getByText('Back To Book Store', { exact: true });
-    this.isbnLabel = page.locator('#ISBN-wrapper').nth(1);
+    this.isbnLabel = page.locator('#ISBN-wrapper').nth(1); // suggestion: page.getByText('9781449365035', { exact: true })
     this.speakingJSBook = page.getByText('Speaking JavaScript', { exact: true });
     this.speakingJSBookIsbnLabel = page.getByText('9781449365035', { exact: true });
-    this.titleLabel = page.locator('#title-wrapper').locator('#userName-value');
+    this.titleLabel = page.locator('#title-wrapper').locator('#userName-value'); // suggestion: page.getByText('Speaking JavaScript', { exact: true })
   }
 
   async goto(isbn: string) {

@@ -11,7 +11,7 @@ class MenuPage {
     this.page = page;
     this.context = context;
     this.bookStoreAPI = page.getByText('Book Store API', { exact: true });
-    this.swaggerEndpoint = page.locator('.opblock').first();
+    this.swaggerEndpoint = page.getByRole('button', { name: 'GET /BookStore/v1/Books', exact: true });
   }
 
   async openSwaggerAndCheck() {

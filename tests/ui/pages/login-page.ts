@@ -11,7 +11,7 @@ class LoginPage {
   constructor(page: Page) {
     this.page = page;
     this.loginButton = page.getByRole('button', { name: 'Login' });
-    this.messagePanel = page.locator('#output');
+    this.messagePanel = page.locator('#output'); // suggestion: page.getByText(messages.login.invalid), checked with toBeVisible()
     this.password = page.getByPlaceholder('Password');
     this.userName = page.getByPlaceholder('UserName');
   }
