@@ -1,6 +1,6 @@
 # Chapter 6 - What changed since the video
 
-The video was recorded in 2023. Last reviewed: November 2026.
+The video was recorded in 2023. Last reviewed: December 2026.
 
 - **Workflow:** `playwright.yml` uses current versions of the actions, Node 24 and 26, and runs every Monday too.
 - **Browsers:** it installs the browsers of the Playwright version in `package.json`.

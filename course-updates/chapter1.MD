@@ -1,6 +1,6 @@
 # Chapter 1 - What changed since the video
 
-The video was recorded in 2023. Last reviewed: November 2026.
+The video was recorded in 2023. Last reviewed: December 2026.
 
 - **Page title:** demoqa.com is now "demosite", so `checkLoggedIn()` checks that.
 - **One worker:** the configs now have `workers: 1`. The video uses serial mode, but it only works inside one file. demoqa can answer "Invalid username or password!" to the right password when the same user logs in several times at once.

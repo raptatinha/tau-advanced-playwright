@@ -1,6 +1,6 @@
 # Chapter 5 - What changed since the video
 
-The video was recorded in 2023. Last reviewed: November 2026.
+The video was recorded in 2023. Last reviewed: December 2026.
 
 - **API key:** fill in `APPLITOOLS_API_KEY` in your `.env`. Without it the test is skipped.
 - **Line added:** `test.skip(!process.env.APPLITOOLS_API_KEY, ...)` is not in the video. To run the test, also remove `.skip` from `test.describe.skip`.
