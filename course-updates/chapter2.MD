@@ -7,6 +7,7 @@ The video was recorded in 2023. Last reviewed: December 2026.
 - **`addToYourCollection()`:** it now waits for the message and checks it, for new and duplicate books. Before, the test ended before the message opened.
 - **`initiateListenerWhenAddToYourCollection()`:** removed. No test used it, and `addToYourCollection()` now handles the message.
 - **Isolated auth test:** it saves the new session after logging in, because demoqa only accepts the newest one.
+- **`addToYourCollection()` and `Promise.all`:** the click and the wait for the message run together, so a failed click doesn't leave a second error at the end of the test.
 
 ## Organizing many fixtures
 

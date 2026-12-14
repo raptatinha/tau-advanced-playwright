@@ -22,7 +22,7 @@ The global setup in video 1.1 still works. Playwright now recommends [Setup Proj
 
 ## Mocked login (alternative)
 
-Use it when demoqa's login is unavailable. It needs no real user:
+Use it when demoqa's login is unavailable. It needs no real user, and no `.env` file:
 
 `npm run test-ui-mocked`
 

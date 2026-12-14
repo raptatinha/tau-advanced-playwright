@@ -31,13 +31,13 @@ class BookPage {
   // Changed from the video, which used page.on('dialog'). That listener didn't make the test wait,
   // so the test could end before the message was checked, and new books were never checked.
   // waitForEvent waits for the message and checks it for new and duplicate books.
+  // Promise.all starts waiting before the click, and stops waiting if the click fails.
   async addToYourCollection(isDupe?: boolean) {
     const expectedMessage = isDupe ? messages.book.duplicate : messages.book.added;
-    const dialogPromise = this.page.waitForEvent('dialog'); // start waiting before the click
-
-    await this.addToYourCollectionButton.click();
-
-    const dialog = await dialogPromise;
+    const [dialog] = await Promise.all([
+      this.page.waitForEvent('dialog'),
+      this.addToYourCollectionButton.click(),
+    ]);
     const dialogMessage = dialog.message();
     await dialog.accept();
     expect(dialogMessage).toBe(expectedMessage);

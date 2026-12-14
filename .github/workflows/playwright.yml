@@ -22,7 +22,6 @@ env:
   SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
   USERNAME_ADMIN: ${{ secrets.USERNAME_ADMIN }}
   USERNAME_USER: ${{ secrets.USERNAME_USER }}
-  APITOKEN: ${{ secrets.APITOKEN }}
   APPLITOOLS_API_KEY: ${{ secrets.APPLITOOLS_API_KEY }}
   ENV: ${{ vars.ENV || 'local' }}
 
@@ -53,7 +52,7 @@ jobs:
       if: always()
       with:
         name: playwright-report-node-${{ matrix.node }}
-        path: playwright-report/index.html
+        path: playwright-report/
         retention-days: 30
     - uses: actions/upload-artifact@v7
       if: always()

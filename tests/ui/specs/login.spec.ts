@@ -17,9 +17,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe('Book Store - Login', () => {
-  test(`successfull login`, async () => {
+  test(`successfull login`, async ({ page }) => {
     await loginPage.doLogin(userName, password);
     await loginPage.checkLoggedIn();
+    await page.context().storageState({ path: 'storageState.json' }); // not in the video: demoqa only accepts the newest session, so save it for the next tests
   });
 
   test(`failing login - invalid username`, async () => {

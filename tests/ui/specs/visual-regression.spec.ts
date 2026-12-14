@@ -40,7 +40,7 @@ test.beforeAll(async() => {
 
 
 test.beforeEach(async ({page, context}) => {
-    await context.route(url => !url.hostname.endsWith('demoqa.com'), route => route.abort()); // block the ads
+    await context.route(url => url.hostname !== 'demoqa.com' && !url.hostname.endsWith('.demoqa.com'), route => route.abort()); // block the ads
     eyes = new Eyes(Runner, Config);
     await eyes.open(
       page,

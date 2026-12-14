@@ -17,7 +17,7 @@ All the code is under `main`. The tests are examples for each chapter, so run th
 
 ## Requirements
 - [Git](https://git-scm.com/downloads)
-- [Node.js](https://nodejs.org/en/download) v26 (v24 also works; Playwright requires v20 or newer). The `.nvmrc` file pins v26 for `nvm use`.
+- [Node.js](https://nodejs.org/en/download) v26 (v24 also works). The `.nvmrc` file pins v26 for `nvm use`.
 - [VS Code](https://code.visualstudio.com/docs/getstarted/getting-started)
 - Any terminal. On Windows, we suggest Git Bash, which comes with Git.
 

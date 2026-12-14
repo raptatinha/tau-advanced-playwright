@@ -4,8 +4,8 @@ import mock from '../../utils/mockLogin';
 import pages from '../../utils/pages';
 import userData from '../../data/user-data';
 
-const userName = process.env.USERNAME!;
-const password = process.env.PASSWORD!;
+const userName = process.env.USERNAME || 'mock-user'; // the mock accepts any user, so .env is optional
+const password = process.env.PASSWORD || 'mock-password';
 let loginPage: LoginPage;
 
 test.use({ storageState: { cookies: [], origins: [] } }); // doesn't share the logged in session
