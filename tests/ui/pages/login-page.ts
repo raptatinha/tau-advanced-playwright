@@ -11,7 +11,7 @@ class LoginPage {
   constructor(page: Page) {
     this.page = page;
     this.loginButton = page.getByRole('button', { name: 'Login' });
-    this.messagePanel = page.locator('#output');
+    this.messagePanel = page.locator('#output'); // suggestion: page.getByText(messages.login.invalid), checked with toBeVisible()
     this.password = page.getByPlaceholder('Password');
     this.userName = page.getByPlaceholder('UserName');
   }
@@ -32,7 +32,7 @@ class LoginPage {
 
   async checkLoggedIn() {
     await expect(this.page).toHaveURL(/.*profile/);
-    await expect(this.page).toHaveTitle(/DEMOQA/);
+    await expect(this.page).toHaveTitle(/demosite/); // changed from the video: demoqa's title is now demosite, not DEMOQA
   }
 
   async checkInvalidCredentials() {
