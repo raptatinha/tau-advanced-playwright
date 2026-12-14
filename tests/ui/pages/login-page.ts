@@ -32,7 +32,7 @@ class LoginPage {
 
   async checkLoggedIn() {
     await expect(this.page).toHaveURL(/.*profile/);
-    await expect(this.page).toHaveTitle(/demosite/);
+    await expect(this.page).toHaveTitle(/demosite/); // changed from the video: demoqa's title is now demosite, not DEMOQA
   }
 
   async checkInvalidCredentials() {

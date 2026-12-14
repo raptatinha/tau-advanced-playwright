@@ -23,11 +23,14 @@ class BookPage {
   }
 
   async goto(isbn: string) {
-    const params = { search: isbn };
+    const params = { search: isbn }; // changed from the video: demoqa now uses ?search= instead of ?book=
     const url = buildUrl(pages.bookStorePage, params);
     await this.page.goto(url);
   }
 
+  // Changed from the video, which used page.on('dialog'). That listener didn't make the test wait,
+  // so the test could end before the message was checked, and new books were never checked.
+  // waitForEvent waits for the message and checks it for new and duplicate books.
   async addToYourCollection(isDupe?: boolean) {
     const expectedMessage = isDupe ? messages.book.duplicate : messages.book.added;
     const dialogPromise = this.page.waitForEvent('dialog'); // start waiting before the click
@@ -52,18 +55,6 @@ class BookPage {
 
   async clickAtSpeakingJSBook() {
     await this.speakingJSBook.click();
-  }
-
-  async initiateListenerWhenAddToYourCollection(){
-    let dialogMessage: string;
-    let expectedDialogMessage: string;
-
-    this.page.on('dialog', async (dialog) => {
-        dialogMessage = dialog.message();
-        expectedDialogMessage = messages.book.duplicate;
-        expect(dialogMessage).toBe(expectedDialogMessage);
-        await dialog.accept();
-    });
   }
 }
 
