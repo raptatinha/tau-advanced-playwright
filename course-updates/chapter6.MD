@@ -2,7 +2,7 @@
 
 The video was recorded in 2023. Last reviewed: December 2026.
 
-- **Workflow:** `playwright.yml` uses current versions of the actions, Node 24 and 26, and runs every Monday too.
+- **Workflow:** `playwright.yml` uses current versions of the actions, Node 24 and 26, and runs on the 1st of every month too.
 - **Browsers:** it installs the browsers of the Playwright version in `package.json`.
 - **One run at a time:** `max-parallel` and `concurrency` prevent the same user from logging in twice at once.
 - **Reports:** the artifacts have the Node version in the name, because each name must be unique.
